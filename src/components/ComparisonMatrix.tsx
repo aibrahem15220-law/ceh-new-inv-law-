@@ -64,6 +64,7 @@ export function ComparisonMatrix({
             <input
               type="text"
               value={searchTerm}
+              maxLength={200}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="تصفية الجدول برقم المادة أو موضوع التعديل..."
               aria-label="تصفية جدول المقارنة"

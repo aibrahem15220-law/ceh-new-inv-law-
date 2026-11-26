@@ -65,6 +65,7 @@ export function ArticleSidebar({
           <input
             type="text"
             value={searchTerm}
+            maxLength={200}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="ابحث برقم المادة أو الكلمة (مثال: 26، السندات)..."
             aria-label="بحث في فهرس المواد"

@@ -1,14 +1,11 @@
 import {
   BookOpen,
-  Download,
   Home,
   Mic,
   MicOff,
-  PlayCircle,
   SendHorizontal,
   Volume2,
   VolumeX,
-  X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { ChatMessage, LegalAmendment } from '../types/legal';
@@ -66,7 +63,6 @@ export function ChatWorkspace({
   const [input, setInput] = useState('');
   const [isListening, setIsListening] = useState(false);
   const [voiceNotice, setVoiceNotice] = useState<string | null>(null);
-  const [showDemoModal, setShowDemoModal] = useState(false);
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const latestTurnRef = useRef<HTMLDivElement | null>(null);
 
@@ -154,16 +150,6 @@ export function ChatWorkspace({
         <div className="flex items-center gap-2">
           <button
             type="button"
-            data-testid="open-demo-video-btn"
-            onClick={() => setShowDemoModal(true)}
-            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 text-xs font-semibold text-[#102742] transition-colors hover:border-[#2c5d8a] hover:bg-[#edf3f9]"
-          >
-            <PlayCircle className="h-3.5 w-3.5 text-[#2c5d8a]" />
-            <span>فيديو تعريفي (دقيقة)</span>
-          </button>
-
-          <button
-            type="button"
             onClick={onToggleAutoSpeak}
             className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs font-semibold transition-colors ${
               autoSpeak
@@ -197,63 +183,6 @@ export function ChatWorkspace({
           )}
         </div>
       </div>
-
-      {/* 1-Minute Walkthrough Video Modal */}
-      {showDemoModal && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="فيديو تعريفي لطريقة استخدام الموقع"
-          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4"
-        >
-          <div className="w-full max-w-3xl overflow-hidden rounded-lg border border-slate-200 bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-200 bg-[#fafbfd] px-4 py-3">
-              <div>
-                <h2 className="font-display text-sm font-bold text-[#102742] sm:text-base">
-                  فيديو تعريفي لطريقة التعامل على الموقع (دقيقة واحدة)
-                </h2>
-                <p className="text-xs text-slate-500">
-                  شرح عملي للبحث بالمواد ومقارنة قبل وبعد التعديل وجدول المقارنة وتعليقات المؤتمر
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowDemoModal(false)}
-                aria-label="إغلاق نافذة الفيديو"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="bg-slate-950">
-              <video
-                src="./ceh-law-159-demo.mp4"
-                controls
-                playsInline
-                autoPlay
-                data-testid="demo-video-player"
-                className="aspect-video w-full"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-white px-4 py-3">
-              <span className="text-xs text-slate-500">
-                صيغة MP4 (حجم 2.3 ميجابايت) — جاهز للمشاركة عبر واتساب أو Google Drive
-              </span>
-              <a
-                href="./ceh-law-159-demo.mp4"
-                download="ceh-law-159-demo.mp4"
-                data-testid="download-demo-video-btn"
-                className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#102742] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#193a61]"
-              >
-                <Download className="h-4 w-4" />
-                <span>تحميل الفيديو (MP4)</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Main Message Stream */}
       <div
@@ -478,6 +407,7 @@ export function ChatWorkspace({
             <input
               type="text"
               value={input}
+              maxLength={200}
               onChange={(e) => setInput(e.target.value)}
               data-testid="chat-input"
               placeholder="اسأل برقم المادة أو الموضوع (مثال: مادة 26، مادة 299، السندات، الملحق 6)..."

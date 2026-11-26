@@ -3,37 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      (function () {
-        try {
-          var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
-          if (desc && desc.get && !desc.set && desc.configurable) {
-            var origGet = desc.get;
-            var customFetch = null;
-            Object.defineProperty(window, 'fetch', {
-              configurable: true,
-              enumerable: desc.enumerable,
-              get: function () {
-                return customFetch || origGet.call(window);
-              },
-              set: function (fn) {
-                if (typeof fn === 'function') customFetch = fn;
-              },
-            });
-          }
-        } catch (_) {}
-        window.addEventListener(
-          'error',
-          function (e) {
-            if (e && typeof e.filename === 'string' && e.filename.indexOf('chrome-extension://') === 0) {
-              e.stopImmediatePropagation();
-              e.preventDefault();
-            }
-          },
-          true
-        );
-      })();
-    </script>
+    <script src="./guard.js"></script>
     <title>موسوعة تعديلات اللائحة التنفيذية لقانون الشركات 159 — قرار 457 لسنة 2026 | CEH</title>
     <meta
       name="description"
