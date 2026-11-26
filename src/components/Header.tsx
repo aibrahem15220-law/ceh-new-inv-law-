@@ -5,6 +5,7 @@ import { CehLogo } from './CehLogo';
 interface HeaderProps {
   activeTab: ActiveTab;
   onTabChange: (tab: ActiveTab) => void;
+  onGoHome: () => void;
   onToggleSidebar: () => void;
 }
 
@@ -17,6 +18,7 @@ const NAV_ITEMS: { id: ActiveTab; label: string }[] = [
 export function Header({
   activeTab,
   onTabChange,
+  onGoHome,
   onToggleSidebar,
 }: HeaderProps) {
   return (
@@ -35,8 +37,11 @@ export function Header({
 
           <button
             type="button"
-            onClick={() => onTabChange('assistant')}
-            className="flex min-w-0 flex-1 items-center gap-2 text-right focus:outline-none sm:gap-2.5"
+            onClick={onGoHome}
+            data-testid="go-home-btn"
+            title="العودة إلى الصفحة الرئيسية"
+            aria-label="العودة إلى الصفحة الرئيسية"
+            className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-right focus:outline-none sm:gap-2.5"
           >
             <CehLogo size={36} className="shrink-0" />
             <div className="min-w-0 flex-1">

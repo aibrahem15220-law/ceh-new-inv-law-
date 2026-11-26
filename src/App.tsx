@@ -227,9 +227,13 @@ export default function App() {
     [pushArticleComparison]
   );
 
-  const handleClearChat = useCallback(() => {
+  const handleGoHome = useCallback(() => {
     stopSpeech();
+    setActiveTab('assistant');
     setSelectedArticleId(null);
+    setSidebarCategory('all');
+    setSidebarSearch('');
+    setMobileSidebarOpen(false);
     setMessages([createWelcomeMessage()]);
     try {
       const url = new URL(window.location.href);
@@ -238,6 +242,7 @@ export default function App() {
     } catch {
       // Ignore
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [stopSpeech]);
 
   return (
@@ -245,6 +250,7 @@ export default function App() {
       <Header
         activeTab={activeTab}
         onTabChange={handleTabChange}
+        onGoHome={handleGoHome}
         onToggleSidebar={() => setMobileSidebarOpen((v) => !v)}
       />
 
@@ -269,7 +275,7 @@ export default function App() {
               speakingId={speakingId}
               autoSpeak={autoSpeak}
               onToggleAutoSpeak={() => setAutoSpeak((v) => !v)}
-              onClearChat={handleClearChat}
+              onClearChat={handleGoHome}
               onSubmitQuery={handleSubmitQuery}
               onSelectArticleById={handleSelectArticleById}
               onSpeak={speakAmendment}
