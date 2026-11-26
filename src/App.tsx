@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Volume2, X } from 'lucide-react';
 import { ArticleSidebar } from './components/ArticleSidebar';
 import { ChatWorkspace } from './components/ChatWorkspace';
 import { ComparisonMatrix } from './components/ComparisonMatrix';
@@ -11,6 +12,10 @@ import type {
   ChatMessage,
   LegalAmendment,
 } from './types/legal';
+import {
+  buildInteractiveArabicChunks,
+  selectBestArabicFemaleVoice,
+} from './utils/arabicSpeech';
 import { filterAmendments, searchAmendments } from './utils/legalSearch';
 
 function formatTime(): string {
@@ -46,56 +51,110 @@ export default function App() {
 
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [autoSpeak, setAutoSpeak] = useState(false);
+  const [speechNotice, setSpeechNotice] = useState<string | null>(null);
 
   const postCounterRef = useRef(1);
+  const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
+  const speechSessionRef = useRef(0);
 
   const filteredSidebarAmendments = useMemo(
     () => filterAmendments(AMENDMENTS, sidebarCategory, sidebarSearch),
     [sidebarCategory, sidebarSearch]
   );
 
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      return;
+    }
+    const synth = window.speechSynthesis;
+    const syncVoices = () => {
+      const available = synth.getVoices();
+      if (available.length > 0) {
+        voicesRef.current = available;
+      }
+    };
+
+    syncVoices();
+    synth.addEventListener?.('voiceschanged', syncVoices);
+    return () => {
+      synth.removeEventListener?.('voiceschanged', syncVoices);
+      speechSessionRef.current += 1;
+      synth.cancel();
+    };
+  }, []);
+
   const stopSpeech = useCallback(() => {
+    speechSessionRef.current += 1;
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
     setSpeakingId(null);
   }, []);
 
-  const speakAmendment = useCallback(
-    (item: LegalAmendment) => {
-      if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+  const speakAmendment = useCallback((item: LegalAmendment) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      setSpeechNotice('المتصفح الحالي لا يدعم القراءة الصوتية المباشرة.');
+      return;
+    }
+
+    const synth = window.speechSynthesis;
+    speechSessionRef.current += 1;
+    const sessionId = speechSessionRef.current;
+    synth.cancel();
+
+    const liveVoices = synth.getVoices();
+    if (liveVoices.length > 0) {
+      voicesRef.current = liveVoices;
+    }
+
+    const femaleArabicVoice = selectBestArabicFemaleVoice(voicesRef.current);
+    if (!femaleArabicVoice) {
+      setSpeakingId(null);
+      setSpeechNotice(
+        'لا توجد حزمة صوت عربي مثبتة على هذا المتصفح حاليًا (ولذلك تم إيقاف القراءة حتى لا ينطق بالإنجليزية). لأفضل صوت نسائي عربي طبيعي ومتفاعل، يُنصح بفتح الموقع عبر متصفح Microsoft Edge (صوت Salma المصري الطبيعي) أو تثبيت حزمة الصوت العربي من إعدادات الجهاز.'
+      );
+      return;
+    }
+
+    setSpeechNotice(null);
+    const chunks = buildInteractiveArabicChunks(item);
+    if (chunks.length === 0) {
+      setSpeakingId(null);
+      return;
+    }
+
+    setSpeakingId(item.id);
+
+    const speakChunk = (index: number) => {
+      if (speechSessionRef.current !== sessionId) {
         return;
       }
-      window.speechSynthesis.cancel();
-      const speechText = [
-        item.title,
-        'قبل التعديل:',
-        item.beforeText,
-        'بعد التعديل:',
-        item.afterText,
-        item.conferenceComment ? `تعليقات المؤتمر: ${item.conferenceComment}` : '',
-      ]
-        .filter(Boolean)
-        .join(' . ');
-
-      const utterance = new SpeechSynthesisUtterance(speechText);
-      utterance.lang = 'ar-EG';
-      utterance.rate = 0.98;
-      utterance.onend = () => setSpeakingId(null);
-      utterance.onerror = () => setSpeakingId(null);
-
-      setSpeakingId(item.id);
-      window.speechSynthesis.speak(utterance);
-    },
-    []
-  );
-
-  useEffect(() => {
-    return () => {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
+      if (index >= chunks.length) {
+        setSpeakingId(null);
+        return;
       }
+
+      const utterance = new SpeechSynthesisUtterance(chunks[index]);
+      utterance.voice = femaleArabicVoice;
+      utterance.lang = femaleArabicVoice.lang || 'ar-EG';
+      utterance.rate = 0.96;
+      utterance.pitch = 1.06;
+
+      utterance.onend = () => {
+        if (speechSessionRef.current === sessionId) {
+          speakChunk(index + 1);
+        }
+      };
+      utterance.onerror = () => {
+        if (speechSessionRef.current === sessionId) {
+          setSpeakingId(null);
+        }
+      };
+
+      synth.speak(utterance);
     };
+
+    speakChunk(0);
   }, []);
 
   const handleTabChange = useCallback((tab: ActiveTab) => {
@@ -246,7 +305,7 @@ export default function App() {
   }, [stopSpeech]);
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#f5f7fa] text-[#102033]">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#f5f7fa] text-[#102033]">
       <Header
         activeTab={activeTab}
         onTabChange={handleTabChange}
@@ -254,7 +313,30 @@ export default function App() {
         onToggleSidebar={() => setMobileSidebarOpen((v) => !v)}
       />
 
-      <div className="mx-auto flex max-w-[1440px]">
+      {speechNotice && (
+        <div
+          role="status"
+          data-testid="speech-notice"
+          className="no-print border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-amber-950"
+        >
+          <div className="mx-auto flex max-w-[1440px] items-start justify-between gap-3">
+            <div className="flex items-start gap-2 text-xs leading-6 font-medium">
+              <Volume2 className="mt-1 h-4 w-4 shrink-0 text-amber-700" />
+              <span>{speechNotice}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSpeechNotice(null)}
+              aria-label="إغلاق التنبيه"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-amber-800 hover:bg-amber-100"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div className="mx-auto flex w-full max-w-[1440px] flex-1">
         <ArticleSidebar
           amendments={filteredSidebarAmendments}
           totalCount={AMENDMENTS.length}
@@ -297,6 +379,25 @@ export default function App() {
           )}
         </main>
       </div>
+
+      <footer
+        data-testid="app-footer"
+        className="border-t border-slate-200 bg-white px-4 py-5 text-center"
+      >
+        <div className="mx-auto max-w-[1440px] space-y-1.5">
+          <p className="text-xs font-medium text-slate-500">
+            بيت الخبرة الاستشاري (CEH) — المرجع المقارن لتعديلات اللائحة التنفيذية لقانون الشركات 159 لسنة 1981
+          </p>
+          <div dir="ltr" className="pt-0.5">
+            <p className="text-sm font-semibold tracking-wide text-[#102742]">
+              Designed by Abdelrhman Ibrahem
+            </p>
+            <p className="text-xs font-medium tracking-wider text-slate-500 uppercase">
+              Junior Legal Associate
+            </p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
