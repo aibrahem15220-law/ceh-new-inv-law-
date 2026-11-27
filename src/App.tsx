@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2, X } from 'lucide-react';
 import { ArticleSidebar } from './components/ArticleSidebar';
+import { CehLogo } from './components/CehLogo';
 import { ChatWorkspace } from './components/ChatWorkspace';
 import { ComparisonMatrix } from './components/ComparisonMatrix';
 import { ConferenceView } from './components/ConferenceView';
@@ -305,7 +306,7 @@ export default function App() {
   }, [stopSpeech]);
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#f5f7fa] text-[#102033]">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-white text-[#161E26]">
       <Header
         activeTab={activeTab}
         onTabChange={handleTabChange}
@@ -317,18 +318,18 @@ export default function App() {
         <div
           role="status"
           data-testid="speech-notice"
-          className="no-print border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-amber-950"
+          className="no-print border-b border-[#8FC3E8] bg-[#EBF3FA] px-4 py-2.5 text-[#161E26]"
         >
-          <div className="mx-auto flex max-w-[1440px] items-start justify-between gap-3">
-            <div className="flex items-start gap-2 text-xs leading-6 font-medium">
-              <Volume2 className="mt-1 h-4 w-4 shrink-0 text-amber-700" />
+          <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-xs leading-6 font-semibold text-[#2B4F6C]">
+              <Volume2 className="h-4 w-4 shrink-0 text-[#5A93BE]" />
               <span>{speechNotice}</span>
             </div>
             <button
               type="button"
               onClick={() => setSpeechNotice(null)}
               aria-label="إغلاق التنبيه"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-amber-800 hover:bg-amber-100"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#2B4F6C] hover:bg-[#D8E9F7]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -350,7 +351,7 @@ export default function App() {
           onSelectArticle={(item) => pushArticleComparison(item)}
         />
 
-        <main className="min-w-0 flex-1">
+        <main className="min-w-0 flex-1 bg-white">
           {activeTab === 'assistant' && (
             <ChatWorkspace
               messages={messages}
@@ -380,21 +381,138 @@ export default function App() {
         </main>
       </div>
 
+      {/* mrf.sa-Inspired Multi-Column Law Firm Footer in CEH Logo Palette */}
       <footer
         data-testid="app-footer"
-        className="border-t border-slate-200 bg-white px-4 py-5 text-center"
+        className="border-t border-[#D8E4EF] bg-[#F3F6FA] text-[#161E26]"
       >
-        <div className="mx-auto max-w-[1440px] space-y-1.5">
-          <p className="text-xs font-medium text-slate-500">
-            بيت الخبرة الاستشاري (CEH) — المرجع المقارن لتعديلات اللائحة التنفيذية لقانون الشركات 159 لسنة 1981
-          </p>
-          <div dir="ltr" className="pt-0.5">
-            <p className="text-sm font-semibold tracking-wide text-[#102742]">
-              Designed by Abdelrhman Ibrahem
+        <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8">
+          <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12">
+            {/* Column 1: Original CEH Logo & Firm Identity */}
+            <div className="flex items-center gap-4 md:col-span-4">
+              <div className="shrink-0 rounded-full bg-white p-1 shadow-xs ring-2 ring-[#8FC3E8]/60">
+                <CehLogo size={68} />
+              </div>
+              <div>
+                <h2 className="font-display text-base font-extrabold text-[#161E26]">
+                  بيت الخبرة الاستشاري
+                </h2>
+                <p className="mt-0.5 text-xs font-semibold text-[#2B4F6C]">
+                  د. صلاح الشرقاوي ومشاركوه (CEH)
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#4E6275]">
+                  المرجع المقارن لتعديلات اللائحة التنفيذية لقانون الشركات 159 لسنة 1981
+                </p>
+              </div>
+            </div>
+
+            {/* Column 2: Structured Navigation Links */}
+            <div className="grid grid-cols-2 gap-6 text-xs md:col-span-5">
+              <div>
+                <h3 className="font-display text-sm font-bold text-[#161E26]">
+                  أقسام المرجع
+                </h3>
+                <ul className="mt-3 space-y-2 text-[#4E6275]">
+                  <li>
+                    <button
+                      type="button"
+                      onClick={handleGoHome}
+                      className="transition-colors hover:text-[#2B4F6C]"
+                    >
+                      الصفحة الرئيسية
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => handleTabChange('comparison')}
+                      className="transition-colors hover:text-[#2B4F6C]"
+                    >
+                      جدول المقارنة الشامل (42 بندًا)
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => handleTabChange('conference')}
+                      className="transition-colors hover:text-[#2B4F6C]"
+                    >
+                      تعليقات المؤتمر الصحفي
+                    </button>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="font-display text-sm font-bold text-[#161E26]">
+                  أبرز التعديلات
+                </h3>
+                <ul className="mt-3 space-y-2 text-[#4E6275]">
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectArticleById('26')}
+                      className="transition-colors hover:text-[#2B4F6C]"
+                    >
+                      مادة (26) — الحصص العينية
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectArticleById('299')}
+                      className="transition-colors hover:text-[#2B4F6C]"
+                    >
+                      مادة (299) — تحويل المنشأة
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectArticleById('annex6')}
+                      className="transition-colors hover:text-[#2B4F6C]"
+                    >
+                      الملحق رقم (6) — ضوابط التقييم
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Column 3: Stacked Action Buttons (mrf.sa footer signature) */}
+            <div className="flex flex-col gap-2.5 md:col-span-3">
+              <button
+                type="button"
+                onClick={() => handleTabChange('comparison')}
+                className="font-display h-11 w-full rounded-md bg-[#5A93BE] px-4 text-sm font-bold text-white transition-colors hover:bg-[#2B4F6C]"
+              >
+                استعراض جميع التعديلات
+              </button>
+              <button
+                type="button"
+                onClick={handleGoHome}
+                className="font-display h-11 w-full rounded-md border border-[#161E26] bg-white px-4 text-sm font-bold text-[#161E26] transition-colors hover:bg-[#EBF2F8]"
+              >
+                العودة للرئيسية
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Copyright & Attribution Strip */}
+        <div className="border-t border-[#D8E4EF] bg-[#EBF1F7] px-5 py-4 sm:px-8">
+          <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-right">
+            <p className="text-xs font-medium text-[#4E6275]">
+              جميع الحقوق محفوظة © بيت الخبرة الاستشاري (CEH) — قرار وزير الاستثمار 457 لسنة 2026
             </p>
-            <p className="text-xs font-medium tracking-wider text-slate-500 uppercase">
-              Junior Legal Associate
-            </p>
+            <div dir="ltr" className="text-center sm:text-left">
+              <p className="text-sm font-semibold tracking-wide text-[#2B4F6C]">
+                Designed by Abdelrhman Ibrahem
+              </p>
+              <p className="text-[11px] font-semibold tracking-wider text-[#4E6275] uppercase">
+                Junior Legal Associate
+              </p>
+            </div>
           </div>
         </div>
       </footer>

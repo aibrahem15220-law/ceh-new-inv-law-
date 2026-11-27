@@ -94,8 +94,8 @@ export function ArticleSidebar({
                 onClick={() => onCategoryChange(cat)}
                 className={`truncate rounded-md px-2 py-1.5 text-right text-[11px] font-semibold transition-colors ${
                   active
-                    ? 'bg-[#102742] text-white'
-                    : 'bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-[#102742]'
+                    ? 'bg-[#2B4F6C] text-white'
+                    : 'bg-[#F4F7FA] text-[#4E6275] hover:bg-[#EBF3FA] hover:text-[#2B4F6C]'
                 }`}
               >
                 {CATEGORY_LABELS[cat]}
@@ -128,25 +128,25 @@ export function ArticleSidebar({
                 }}
                 className={`flex w-full items-start justify-between gap-2 px-4 py-2.5 text-right transition-colors ${
                   isSelected
-                    ? 'bg-[#edf3f9] text-[#102742]'
-                    : 'bg-white text-slate-700 hover:bg-slate-50'
+                    ? 'bg-[#EBF3FA] text-[#161E26]'
+                    : 'bg-white text-[#3A4D5F] hover:bg-[#F4F7FA]'
                 }`}
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <span
                       className={`text-xs font-bold tabular-nums ${
-                        isSelected ? 'text-[#102742]' : 'text-[#2c5d8a]'
+                        isSelected ? 'text-[#2B4F6C]' : 'text-[#5A93BE]'
                       }`}
                     >
                       {item.btnLabel}
                     </span>
-                    <span className="text-[11px] text-slate-300">·</span>
-                    <span className="truncate text-[11px] text-slate-500">
+                    <span className="text-[11px] text-[#C5D6E6]">·</span>
+                    <span className="truncate text-[11px] text-[#5B6F82]">
                       {CHANGE_TYPE_LABELS[item.changeType]}
                     </span>
                   </div>
-                  <p className="mt-0.5 line-clamp-1 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-0.5 line-clamp-1 text-xs leading-relaxed text-[#3A4D5F]">
                     {item.title.replace(/^مادة\s*\([^)]+\)\s*[—-]\s*/, '')}
                   </p>
                 </div>
@@ -157,7 +157,7 @@ export function ArticleSidebar({
       </div>
 
       {/* Reference Footer */}
-      <div className="border-t border-slate-200 bg-[#f8fafc] px-4 py-2.5 text-[11px] leading-relaxed text-slate-500">
+      <div className="border-t border-[#E1EBF3] bg-[#F4F7FA] px-4 py-2.5 text-[11px] leading-relaxed text-[#4E6275]">
         المصادر المعتمدة: الوقائع المصرية ع 263 (تابع) 2026 · قرار 96 لسنة 1982 · المؤتمر الصحفي
       </div>
     </div>
@@ -166,8 +166,8 @@ export function ArticleSidebar({
   return (
     <>
       {/* Desktop Persistent Right Rail */}
-      <aside className="no-print hidden w-[308px] shrink-0 border-l border-slate-200 bg-white lg:block">
-        <div className="sticky top-16 h-[calc(100vh-4rem)]">{sidebarBody}</div>
+      <aside className="no-print hidden w-[308px] shrink-0 border-l border-[#E1EBF3] bg-white lg:block">
+        <div className="sticky top-[76px] h-[calc(100vh-76px)]">{sidebarBody}</div>
       </aside>
 
       {/* Mobile Slide-Over Drawer */}

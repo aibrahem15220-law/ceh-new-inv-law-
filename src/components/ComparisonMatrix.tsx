@@ -92,8 +92,8 @@ export function ComparisonMatrix({
                   onClick={() => setCategory(cat)}
                   className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                     isActive
-                      ? 'bg-[#102742] text-white'
-                      : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-[#102742]'
+                      ? 'bg-[#2B4F6C] text-white'
+                      : 'border border-[#D8E4EF] bg-white text-[#4E6275] hover:border-[#5A93BE] hover:bg-[#EBF3FA] hover:text-[#2B4F6C]'
                   }`}
                 >
                   {CATEGORY_LABELS[cat]}
@@ -117,10 +117,10 @@ export function ComparisonMatrix({
               className="overflow-hidden rounded-lg border border-slate-200 bg-white break-inside-avoid"
             >
               {/* Row Header */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-[#fafbfd] px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E1EBF3] bg-[#F4F7FA] px-4 py-3">
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
-                    <span className="font-bold text-[#102742] tabular-nums">
+                  <div className="flex flex-wrap items-center gap-x-2 text-xs text-[#4E6275]">
+                    <span className="font-bold text-[#2B4F6C] tabular-nums">
                       {item.btnLabel}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -128,7 +128,7 @@ export function ComparisonMatrix({
                     <span aria-hidden="true">·</span>
                     <span>{CATEGORY_LABELS[item.category]}</span>
                   </div>
-                  <h2 className="font-display mt-0.5 text-sm font-bold text-[#102742] sm:text-base">
+                  <h2 className="font-display mt-0.5 text-sm font-bold text-[#161E26] sm:text-base">
                     {item.title}
                   </h2>
                 </div>
@@ -136,7 +136,7 @@ export function ComparisonMatrix({
                 <button
                   type="button"
                   onClick={() => onOpenInAssistant(item)}
-                  className="no-print inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 text-xs font-semibold text-[#102742] transition-colors hover:border-[#2c5d8a] hover:bg-[#edf3f9]"
+                  className="no-print inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-[#D8E4EF] bg-white px-3 text-xs font-semibold text-[#2B4F6C] transition-colors hover:border-[#5A93BE] hover:bg-[#EBF3FA]"
                 >
                   <span>عرض في المساعد</span>
                   <ArrowUpLeft className="h-3.5 w-3.5" />

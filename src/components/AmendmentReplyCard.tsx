@@ -38,13 +38,13 @@ export function AmendmentReplyCard({
   return (
     <article
       data-testid={`amendment-card-${amendment.id}`}
-      className="overflow-hidden rounded-lg border border-slate-200 bg-white"
+      className="overflow-hidden rounded-lg border border-[#D8E4EF] bg-white"
     >
       {/* Card Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 bg-[#fafbfd] px-4 py-3.5 sm:px-5">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E1EBF3] bg-[#F4F7FA] px-4 py-3.5 sm:px-5">
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-slate-500">
-            <span className="font-bold text-[#102742] tabular-nums">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[#4E6275]">
+            <span className="font-bold text-[#2B4F6C] tabular-nums">
               {amendment.btnLabel}
             </span>
             <span aria-hidden="true">·</span>
@@ -52,7 +52,7 @@ export function AmendmentReplyCard({
             <span aria-hidden="true">·</span>
             <span>{CATEGORY_LABELS[amendment.category]}</span>
           </div>
-          <h3 className="font-display mt-1 text-base font-bold leading-snug text-[#102742] sm:text-lg">
+          <h3 className="font-display mt-1 text-base font-bold leading-snug text-[#161E26] sm:text-lg">
             {amendment.title}
           </h3>
         </div>
@@ -64,7 +64,7 @@ export function AmendmentReplyCard({
             className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs font-semibold transition-colors ${
               isSpeaking
                 ? 'border-rose-300 bg-rose-50 text-rose-800 hover:bg-rose-100'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-[#102742]'
+                : 'border-[#D8E4EF] bg-white text-[#2B4F6C] hover:border-[#5A93BE] hover:bg-[#EBF3FA]'
             }`}
           >
             {isSpeaking ? (
@@ -144,16 +144,16 @@ export function AmendmentReplyCard({
       </div>
 
       {/* Key Changes Summary */}
-      <div className="border-t border-slate-200 bg-[#f9fafc] px-4 py-3.5 sm:px-5">
-        <h4 className="font-display text-xs font-bold text-[#102742]">
+      <div className="border-t border-[#E1EBF3] bg-[#F4F7FA] px-4 py-3.5 sm:px-5">
+        <h4 className="font-display text-xs font-bold text-[#2B4F6C]">
           أبرز أوجه التعديل والأثر العملي
         </h4>
-        <ul className="mt-2 space-y-1.5 text-sm leading-6 text-slate-700">
+        <ul className="mt-2 space-y-1.5 text-sm leading-6 text-[#3A4D5F]">
           {amendment.summary.map((point, index) => (
             <li key={index} className="flex items-start gap-2">
               <span
                 aria-hidden="true"
-                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2c5d8a]"
+                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5A93BE]"
               />
               <span>{point}</span>
             </li>
@@ -163,10 +163,10 @@ export function AmendmentReplyCard({
 
       {/* Conference Commentary Block */}
       {amendment.conferenceComment && (
-        <div className="border-t border-slate-200 bg-[#f4f7fb] px-4 py-3.5 sm:px-5">
+        <div className="border-t border-[#E1EBF3] bg-[#EBF3FA]/70 px-4 py-3.5 sm:px-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[#102742]">
-              <MessageSquareText className="h-4 w-4 text-[#2c5d8a]" />
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#2B4F6C]">
+              <MessageSquareText className="h-4 w-4 text-[#5A93BE]" />
               <span>تعليقات المؤتمر الصحفي</span>
             </div>
             <div className="no-print flex flex-wrap items-center gap-3 text-xs">
@@ -174,7 +174,7 @@ export function AmendmentReplyCard({
                 <button
                   type="button"
                   onClick={onOpenConferenceTab}
-                  className="font-semibold text-[#2c5d8a] underline-offset-2 hover:underline"
+                  className="font-semibold text-[#2B4F6C] underline-offset-2 hover:underline"
                 >
                   كافة تعليقات المؤتمر
                 </button>
